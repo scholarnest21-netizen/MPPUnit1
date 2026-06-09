@@ -1,0 +1,1699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Management – Interactive Study Guide</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400&display=swap');
+
+  :root {
+    --navy: #0f1f3d;
+    --navy-mid: #162847;
+    --navy-light: #1e3560;
+    --amber: #e8a838;
+    --amber-light: #f5c76a;
+    --cream: #faf8f3;
+    --text: #1a1a2e;
+    --text-muted: #5a6170;
+    --border: #d8d4ca;
+    --card-bg: #ffffff;
+    --accent-red: #c0392b;
+    --accent-green: #1a6b4a;
+    --accent-purple: #5b3fa6;
+    --tag-bg: #eef2ff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    display: flex;
+    min-height: 100vh;
+  }
+
+  /* SIDEBAR */
+  #sidebar {
+    width: 280px;
+    min-width: 280px;
+    background: var(--navy);
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    z-index: 100;
+  }
+
+  #sidebar-header {
+    padding: 20px 22px 20px;
+    border-bottom: 1px solid var(--navy-light);
+  }
+
+  .scholarnest-logo {
+    display: flex; align-items: center; gap: 9px;
+    text-decoration: none; margin-bottom: 16px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+  .sn-icon {
+    width: 34px; height: 34px; flex-shrink: 0;
+    background: linear-gradient(135deg, #e8a838 0%, #f5c76a 100%);
+    border-radius: 9px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    box-shadow: 0 3px 10px rgba(232,168,56,0.35);
+  }
+  .sn-text { display: flex; flex-direction: column; line-height: 1.15; }
+  .sn-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px; font-weight: 700;
+    color: var(--amber); letter-spacing: 0.01em;
+  }
+  .sn-tagline {
+    font-size: 9px; color: rgba(255,255,255,0.4);
+    letter-spacing: 0.1em; text-transform: uppercase;
+  }
+
+  #sidebar-header .eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--amber);
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  #sidebar-header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: #fff;
+    line-height: 1.3;
+  }
+
+  #search-box {
+    margin: 14px 16px;
+    position: relative;
+  }
+
+  #search-box input {
+    width: 100%;
+    padding: 8px 12px 8px 34px;
+    background: var(--navy-light);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 6px;
+    color: #fff;
+    font-size: 12.5px;
+    font-family: 'Inter', sans-serif;
+    outline: none;
+    transition: border 0.2s;
+  }
+  #search-box input::placeholder { color: rgba(255,255,255,0.35); }
+  #search-box input:focus { border-color: var(--amber); }
+  #search-box .search-icon {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: rgba(255,255,255,0.4);
+    font-size: 13px;
+  }
+
+  nav#chapter-nav { flex: 1; padding: 6px 0 20px; }
+
+  .nav-chapter {
+    padding: 0;
+  }
+
+  .nav-chapter-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 22px 10px 18px;
+    cursor: pointer;
+    color: rgba(255,255,255,0.55);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 600;
+    transition: color 0.2s;
+    user-select: none;
+  }
+  .nav-chapter-title:hover { color: var(--amber-light); }
+
+  .nav-chapter-title .ch-num {
+    background: var(--navy-light);
+    color: var(--amber);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 3px;
+    min-width: 26px;
+    text-align: center;
+  }
+
+  .nav-section-list { display: flex; flex-direction: column; }
+
+  .nav-section {
+    padding: 8px 22px 8px 48px;
+    font-size: 12.5px;
+    color: rgba(255,255,255,0.5);
+    cursor: pointer;
+    transition: all 0.15s;
+    border-left: 2px solid transparent;
+    margin-left: 0;
+    line-height: 1.4;
+  }
+  .nav-section:hover {
+    color: #fff;
+    background: rgba(255,255,255,0.04);
+    border-left-color: var(--amber);
+  }
+  .nav-section.active {
+    color: var(--amber-light);
+    background: rgba(232,168,56,0.08);
+    border-left-color: var(--amber);
+  }
+
+  /* MAIN */
+  #main {
+    flex: 1;
+    min-width: 0;
+    padding: 0;
+  }
+
+  /* HERO */
+  #hero {
+    background: linear-gradient(135deg, var(--navy) 0%, #1e3a6e 60%, #162847 100%);
+    padding: 60px 60px 50px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #hero::before {
+    content: '';
+    position: absolute;
+    right: -60px;
+    top: -60px;
+    width: 340px;
+    height: 340px;
+    background: radial-gradient(circle, rgba(232,168,56,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  #hero .eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--amber);
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+
+  #hero h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    color: #fff;
+    line-height: 1.18;
+    max-width: 560px;
+    margin-bottom: 18px;
+  }
+
+  #hero p {
+    color: rgba(255,255,255,0.6);
+    font-size: 15px;
+    max-width: 500px;
+    line-height: 1.7;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 32px;
+    margin-top: 32px;
+  }
+
+  .hero-stat { text-align: center; }
+  .hero-stat .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    color: var(--amber);
+    display: block;
+  }
+  .hero-stat .label {
+    font-size: 11px;
+    color: rgba(255,255,255,0.45);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  /* CONTENT AREA */
+  #content {
+    padding: 48px 56px 80px;
+  }
+
+  .chapter-block {
+    margin-bottom: 64px;
+    scroll-margin-top: 20px;
+  }
+
+  .chapter-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--navy);
+    color: var(--amber);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    padding: 4px 12px;
+    border-radius: 4px;
+    margin-bottom: 12px;
+  }
+
+  .chapter-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    color: var(--navy);
+    margin-bottom: 28px;
+    line-height: 1.25;
+    padding-bottom: 14px;
+    border-bottom: 2px solid var(--amber);
+    display: inline-block;
+  }
+
+  .section-block {
+    scroll-margin-top: 20px;
+    margin-bottom: 40px;
+  }
+
+  .section-heading {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-heading .dot {
+    width: 8px;
+    height: 8px;
+    background: var(--amber);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* Cards */
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px 24px;
+    margin-bottom: 16px;
+    transition: box-shadow 0.2s, border-color 0.2s;
+  }
+  .card:hover {
+    box-shadow: 0 4px 20px rgba(15,31,61,0.08);
+    border-color: var(--amber);
+  }
+
+  .card p {
+    font-size: 14.5px;
+    line-height: 1.75;
+    color: #2c3547;
+  }
+
+  .card-title {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--navy);
+    margin-bottom: 10px;
+  }
+
+  /* Definition highlight */
+  .def-block {
+    border-left: 3px solid var(--amber);
+    background: #fffdf5;
+    padding: 16px 20px;
+    margin-bottom: 14px;
+    border-radius: 0 8px 8px 0;
+  }
+  .def-block .def-term {
+    font-weight: 700;
+    color: var(--navy);
+    font-size: 14px;
+    margin-bottom: 6px;
+  }
+  .def-block p {
+    font-size: 13.5px;
+    line-height: 1.7;
+    color: #3a4456;
+  }
+
+  /* Grid layouts */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+
+  /* Comparison table */
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 16px;
+    font-size: 13.5px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .compare-table th {
+    background: var(--navy);
+    color: var(--amber-light);
+    padding: 12px 16px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 12.5px;
+    letter-spacing: 0.05em;
+  }
+  .compare-table td {
+    padding: 11px 16px;
+    border-bottom: 1px solid #eee;
+    color: #2c3547;
+    line-height: 1.55;
+  }
+  .compare-table tr:last-child td { border-bottom: none; }
+  .compare-table tr:nth-child(even) td { background: #f8f9fb; }
+
+  /* Badge pills */
+  .badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11.5px;
+    font-weight: 600;
+    margin: 3px;
+  }
+  .badge-navy { background: var(--navy); color: var(--amber-light); }
+  .badge-amber { background: #fff3d0; color: #a0650a; }
+  .badge-green { background: #e6f4ee; color: var(--accent-green); }
+  .badge-red { background: #fdecea; color: var(--accent-red); }
+  .badge-purple { background: #f0ecff; color: var(--accent-purple); }
+
+  /* Bullet lists */
+  .styled-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .styled-list li {
+    display: flex;
+    gap: 10px;
+    font-size: 14px;
+    line-height: 1.65;
+    color: #2c3547;
+  }
+  .styled-list li::before {
+    content: '▸';
+    color: var(--amber);
+    font-size: 11px;
+    margin-top: 4px;
+    flex-shrink: 0;
+  }
+
+  /* Process flow */
+  .process-flow {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+  .process-step {
+    flex: 1;
+    min-width: 130px;
+    background: var(--navy);
+    color: #fff;
+    padding: 16px 14px;
+    text-align: center;
+    position: relative;
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .process-step:not(:last-child)::after {
+    content: '›';
+    position: absolute;
+    right: -12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--amber);
+    font-size: 22px;
+    z-index: 2;
+  }
+  .process-step:nth-child(even) { background: var(--navy-light); }
+  .process-step .step-title { font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--amber); margin-bottom: 4px; }
+  .process-step .step-desc { font-size: 11.5px; color: rgba(255,255,255,0.65); line-height: 1.4; }
+
+  /* Level cards for management hierarchy */
+  .level-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 14px;
+  }
+  .level-card-header {
+    padding: 12px 20px;
+    font-weight: 700;
+    font-size: 13.5px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .level-card-body {
+    padding: 14px 20px;
+    background: #fff;
+  }
+  .level-card-body ul { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .level-card-body li { font-size: 13.5px; color: #2c3547; display: flex; gap: 8px; }
+  .level-card-body li::before { content: '•'; color: var(--amber); }
+
+  .lc-top .level-card-header { background: var(--navy); color: var(--amber-light); }
+  .lc-mid .level-card-header { background: var(--navy-light); color: var(--amber-light); }
+  .lc-front .level-card-header { background: #2a4a7f; color: #fff; }
+
+  /* Warning / insight boxes */
+  .insight-box {
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 14px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .insight-box .icon { font-size: 22px; flex-shrink: 0; }
+  .insight-box .ib-content p { font-size: 13.5px; line-height: 1.65; }
+  .insight-box .ib-title { font-weight: 700; font-size: 13px; margin-bottom: 4px; }
+  .insight-amber { background: #fffbee; border: 1px solid #f0d080; }
+  .insight-amber .ib-title { color: #8a5f00; }
+  .insight-green { background: #edfaf3; border: 1px solid #a8dfc0; }
+  .insight-green .ib-title { color: #1a6b4a; }
+  .insight-red { background: #fef5f4; border: 1px solid #f0b0a8; }
+  .insight-red .ib-title { color: #a0200e; }
+  .insight-purple { background: #f5f3ff; border: 1px solid #c5b8f8; }
+  .insight-purple .ib-title { color: #4a2ea0; }
+
+  /* Pyramid visual */
+  .pyramid-wrap { display: flex; flex-direction: column; align-items: center; gap: 0; margin: 10px 0 20px; }
+  .pyramid-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    font-weight: 600;
+    font-size: 13px;
+    clip-path: polygon(5% 0%, 95% 0%, 100% 100%, 0% 100%);
+    padding: 12px 20px;
+    text-align: center;
+  }
+
+  /* Roles table */
+  .roles-section { margin-bottom: 20px; }
+  .roles-section-title {
+    background: linear-gradient(90deg, var(--navy), var(--navy-light));
+    color: var(--amber-light);
+    padding: 10px 18px;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.05em;
+    border-radius: 6px 6px 0 0;
+  }
+  .role-row {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    border: 1px solid #e5e7eb;
+    border-top: none;
+  }
+  .role-name {
+    background: #f4f6fa;
+    padding: 12px 14px;
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--navy);
+    border-right: 1px solid #e5e7eb;
+    display: flex;
+    align-items: center;
+  }
+  .role-desc {
+    padding: 12px 16px;
+    font-size: 13.5px;
+    color: #2c3547;
+    line-height: 1.6;
+  }
+  .role-row:last-child .role-name, .role-row:last-child .role-desc { border-radius: 0 0 6px 6px; }
+
+  /* Moral levels */
+  .moral-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
+  .moral-card { border-radius: 10px; overflow: hidden; border: 1px solid var(--border); }
+  .moral-card-head { padding: 12px 16px; font-weight: 700; font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.06em; }
+  .moral-card-body { background: #fff; padding: 14px 16px; font-size: 13px; line-height: 1.6; color: #2c3547; }
+  .mc-pre .moral-card-head { background: #fdecea; color: var(--accent-red); }
+  .mc-conv .moral-card-head { background: #fff3d0; color: #a0650a; }
+  .mc-post .moral-card-head { background: #e6f4ee; color: var(--accent-green); }
+
+  /* CSR pyramid */
+  .csr-levels { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+  .csr-row { display: flex; align-items: center; gap: 14px; padding: 14px 18px; border-radius: 8px; border: 1px solid var(--border); }
+  .csr-num { font-family: 'Playfair Display', serif; font-size: 24px; color: var(--amber); min-width: 32px; }
+  .csr-content .csr-title { font-weight: 700; font-size: 14px; margin-bottom: 4px; }
+  .csr-content p { font-size: 13.5px; color: #3a4456; line-height: 1.55; }
+
+  /* Response types */
+  .response-spectrum { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+  .response-item { display: flex; gap: 0; border-radius: 8px; overflow: hidden; border: 1px solid var(--border); }
+  .response-label { width: 160px; min-width: 160px; padding: 14px 16px; font-weight: 700; font-size: 13px; display: flex; align-items: center; }
+  .response-body { padding: 14px 18px; font-size: 13.5px; color: #2c3547; line-height: 1.6; background: #fff; }
+  .ri-obs .response-label { background: #fdecea; color: var(--accent-red); }
+  .ri-def .response-label { background: #fff0e6; color: #b35a00; }
+  .ri-acc .response-label { background: #fff9e6; color: #8a6e00; }
+  .ri-pro .response-label { background: #e6f4ee; color: var(--accent-green); }
+
+  /* TQM principles */
+  .tqm-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
+  .tqm-card { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 16px 16px 14px; }
+  .tqm-icon { font-size: 20px; margin-bottom: 8px; }
+  .tqm-title { font-weight: 700; font-size: 13px; color: var(--navy); margin-bottom: 6px; }
+  .tqm-card p { font-size: 12.5px; color: #3a4456; line-height: 1.6; }
+
+  /* Fayol 14 principles */
+  .principles-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .principle-item { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; }
+  .principle-item .p-name { font-weight: 700; color: var(--navy); font-size: 13px; margin-bottom: 4px; }
+  .principle-item p { font-size: 12.5px; color: #3a4456; line-height: 1.55; }
+
+  /* Search highlight */
+  .highlight { background: #fff3b0; border-radius: 2px; padding: 0 2px; }
+
+  /* Accordion */
+  .accordion { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; margin-bottom: 14px; }
+  .accordion-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 20px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--navy);
+    background: #f9fafc;
+    transition: background 0.15s;
+    user-select: none;
+  }
+  .accordion-head:hover { background: #f0f4ff; }
+  .accordion-head .arrow { transition: transform 0.2s; color: var(--amber); font-size: 16px; }
+  .accordion-body { padding: 0 20px; max-height: 0; overflow: hidden; transition: max-height 0.3s ease, padding 0.2s; }
+  .accordion-body.open { max-height: 1000px; padding: 16px 20px; }
+
+  /* Mobile */
+  #menu-toggle {
+    display: none;
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 200;
+    background: var(--navy);
+    color: var(--amber);
+    border: none;
+    border-radius: 50%;
+    width: 52px;
+    height: 52px;
+    font-size: 22px;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+  }
+
+  @media (max-width: 900px) {
+    body { flex-direction: column; }
+    #sidebar { width: 100%; min-width: auto; height: auto; position: relative; display: none; }
+    #sidebar.open { display: flex; }
+    #menu-toggle { display: flex; align-items: center; justify-content: center; }
+    #hero { padding: 36px 24px 32px; }
+    #hero h2 { font-size: 28px; }
+    #content { padding: 28px 20px 60px; }
+    .grid-2, .grid-3, .moral-grid, .tqm-grid, .principles-grid { grid-template-columns: 1fr; }
+    .process-flow { flex-direction: column; }
+    .process-step:not(:last-child)::after { display: none; }
+    .hero-stats { gap: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside id="sidebar">
+  <div id="sidebar-header">
+    <a class="scholarnest-logo" href="#" title="ScholarNest">
+      <div class="sn-icon">🪺</div>
+      <div class="sn-text">
+        <span class="sn-name">ScholarNest</span>
+        <span class="sn-tagline">Learn · Grow · Succeed</span>
+      </div>
+    </a>
+    <div class="eyebrow">Study Guide</div>
+    <h1>Management<br>Fundamentals</h1>
+  </div>
+  <div id="search-box">
+    <span class="search-icon">⌕</span>
+    <input type="text" id="search-input" placeholder="Search topics…" oninput="handleSearch(this.value)">
+  </div>
+  <nav id="chapter-nav">
+    <div class="nav-chapter">
+      <div class="nav-chapter-title"><span class="ch-num">01</span> Understanding Management</div>
+      <div class="nav-section-list">
+        <div class="nav-section" onclick="scrollTo('def-mgmt')">What is Management?</div>
+        <div class="nav-section" onclick="scrollTo('four-functions')">4 Functions</div>
+      </div>
+    </div>
+    <div class="nav-chapter">
+      <div class="nav-chapter-title"><span class="ch-num">02</span> Management Types</div>
+      <div class="nav-section-list">
+        <div class="nav-section" onclick="scrollTo('vertical-diff')">Vertical Differences</div>
+        <div class="nav-section" onclick="scrollTo('horizontal-diff')">Horizontal Differences</div>
+      </div>
+    </div>
+    <div class="nav-chapter">
+      <div class="nav-chapter-title"><span class="ch-num">03</span> Organizational Forces</div>
+      <div class="nav-section-list">
+        <div class="nav-section" onclick="scrollTo('forces-main')">Globalization & Forces</div>
+      </div>
+    </div>
+    <div class="nav-chapter">
+      <div class="nav-chapter-title"><span class="ch-num">04</span> Skills & Roles</div>
+      <div class="nav-section-list">
+        <div class="nav-section" onclick="scrollTo('indiv-vs-mgr')">Individual vs. Manager</div>
+        <div class="nav-section" onclick="scrollTo('mgmt-skills')">Management Skills</div>
+        <div class="nav-section" onclick="scrollTo('mgr-roles')">Roles of a Manager</div>
+        <div class="nav-section" onclick="scrollTo('unsuccessful')">Unsuccessful Manager</div>
+      </div>
+    </div>
+    <div class="nav-chapter">
+      <div class="nav-chapter-title"><span class="ch-num">05</span> Recent Trends</div>
+      <div class="nav-section-list">
+        <div class="nav-section" onclick="scrollTo('systems-approach')">Systems Approach</div>
+        <div class="nav-section" onclick="scrollTo('contingency')">Contingency Approach</div>
+        <div class="nav-section" onclick="scrollTo('tqm')">Total Quality Management</div>
+      </div>
+    </div>
+    <div class="nav-chapter">
+      <div class="nav-chapter-title"><span class="ch-num">06</span> Management Perspectives</div>
+      <div class="nav-section-list">
+        <div class="nav-section" onclick="scrollTo('classical')">Classical Perspective</div>
+        <div class="nav-section" onclick="scrollTo('scientific-mgmt')">Scientific Management</div>
+        <div class="nav-section" onclick="scrollTo('bureaucracy')">Bureaucratic Organization</div>
+        <div class="nav-section" onclick="scrollTo('admin-principles')">Administrative Principles</div>
+        <div class="nav-section" onclick="scrollTo('humanistic')">Humanistic Perspective</div>
+        <div class="nav-section" onclick="scrollTo('hawthorne')">Hawthorne Studies</div>
+        <div class="nav-section" onclick="scrollTo('hr-perspective')">Human Resource Perspective</div>
+        <div class="nav-section" onclick="scrollTo('behavioral-sci')">Behavioral Science</div>
+        <div class="nav-section" onclick="scrollTo('mgmt-science')">Management Science</div>
+      </div>
+    </div>
+    <div class="nav-chapter">
+      <div class="nav-chapter-title"><span class="ch-num">07</span> Learning Organization</div>
+      <div class="nav-section-list">
+        <div class="nav-section" onclick="scrollTo('learning-org')">Learning Organization</div>
+        <div class="nav-section" onclick="scrollTo('learning-practices')">Management Practices</div>
+      </div>
+    </div>
+    <div class="nav-chapter">
+      <div class="nav-chapter-title"><span class="ch-num">08</span> Ethics & Social Responsibility</div>
+      <div class="nav-section-list">
+        <div class="nav-section" onclick="scrollTo('ethics-main')">Ethics</div>
+        <div class="nav-section" onclick="scrollTo('ethical-criteria')">Criteria for Decision-Making</div>
+        <div class="nav-section" onclick="scrollTo('moral-dev')">Moral Development</div>
+        <div class="nav-section" onclick="scrollTo('social-resp')">Social Responsibility</div>
+        <div class="nav-section" onclick="scrollTo('csr-perf')">CSR Performance</div>
+        <div class="nav-section" onclick="scrollTo('ethics-framework')">Ethics Framework</div>
+      </div>
+    </div>
+  </nav>
+</aside>
+
+<!-- MAIN -->
+<main id="main">
+  <!-- HERO -->
+  <div id="hero">
+    <div class="eyebrow">MBA · Management Fundamentals</div>
+    <h2>Understanding Management:<br>A Complete Study Guide</h2>
+    <p>An interactive overview covering management theory, types, skills, perspectives, and ethics — all your course notes in one place.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><span class="num">8</span><span class="label">Chapters</span></div>
+      <div class="hero-stat"><span class="num">4</span><span class="label">Functions</span></div>
+      <div class="hero-stat"><span class="num">3</span><span class="label">Perspectives</span></div>
+      <div class="hero-stat"><span class="num">10</span><span class="label">Mgr Roles</span></div>
+    </div>
+  </div>
+
+  <div id="content">
+
+    <!-- ===== CH 1: UNDERSTANDING MANAGEMENT ===== -->
+    <div class="chapter-block" id="ch1">
+      <div class="chapter-label">Chapter 01</div>
+      <div class="chapter-heading">Understanding Management</div>
+
+      <div class="section-block" id="def-mgmt">
+        <div class="section-heading"><span class="dot"></span>What is Management?</div>
+
+        <div class="def-block">
+          <div class="def-term">Organization</div>
+          <p>A <strong>social entity</strong> that is <strong>goal-directed</strong> (outcome-oriented) and <strong>deliberately structured</strong> (tasks and responsibilities are well established). Organizations bring together people, knowledge, and resources.</p>
+        </div>
+
+        <div class="def-block">
+          <div class="def-term">Management</div>
+          <p>The attainment of organizational goals in an <strong>effective and efficient</strong> manner through planning, organizing, leading, and controlling organizational resources.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">🎯 Effectiveness</div>
+            <p>The <strong>degree to which goals are achieved</strong>. Doing the right things — producing the intended result.</p>
+          </div>
+          <div class="card">
+            <div class="card-title">⚡ Efficiency</div>
+            <p>The <strong>amount of limited resources used</strong> for achieving goals. Doing things with minimal waste of time, money, and effort.</p>
+          </div>
+        </div>
+
+        <div class="insight-box insight-amber">
+          <div class="icon">💡</div>
+          <div class="ib-content">
+            <div class="ib-title">The Ultimate Objective</div>
+            <p>The ultimate objective of management is making organizations <em>high performing</em>: attainment of goals by using all resources available optimally.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-block" id="four-functions">
+        <div class="section-heading"><span class="dot"></span>The 4 Functions of Management</div>
+        <div class="process-flow">
+          <div class="process-step">
+            <div class="step-title">Planning</div>
+            <div class="step-desc">Select/define goals, decide tasks, resources & ways to attain goals (what, how, when)</div>
+          </div>
+          <div class="process-step">
+            <div class="step-title">Organizing</div>
+            <div class="step-desc">Assign tasks & responsibilities to individuals and departments; allocate resources</div>
+          </div>
+          <div class="process-step">
+            <div class="step-title">Leading</div>
+            <div class="step-desc">Influence, lead, and motivate people toward goal achievement</div>
+          </div>
+          <div class="process-step">
+            <div class="step-title">Controlling</div>
+            <div class="step-desc">Monitor performance, track goal achievement, take corrective action for negative deviations</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== CH 2: MANAGEMENT TYPES ===== -->
+    <div class="chapter-block" id="ch2">
+      <div class="chapter-label">Chapter 02</div>
+      <div class="chapter-heading">Management Types</div>
+
+      <div class="section-block" id="vertical-diff">
+        <div class="section-heading"><span class="dot"></span>Vertical Differences (Hierarchy)</div>
+
+        <div class="pyramid-wrap">
+          <div class="pyramid-row" style="width:220px; background: var(--navy);">Top Management</div>
+          <div class="pyramid-row" style="width:320px; background: var(--navy-light);">Middle Management</div>
+          <div class="pyramid-row" style="width:420px; background: #2a4a7f;">Front-Line Management</div>
+        </div>
+
+        <div class="level-card lc-top">
+          <div class="level-card-header">🏛 Top Management — At the Top of Hierarchy</div>
+          <div class="level-card-body">
+            <ul>
+              <li>Responsible for the whole organization</li>
+              <li>Focus on organizational goals and overall success</li>
+              <li>Interpreting external environment and its likely future effects</li>
+              <li>Shaping organizational culture</li>
+              <li>Pursuing long-term future</li>
+              <li>Maintaining innovative spirit to keep pace with change</li>
+              <li>Making best use of unique skills of people</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="level-card lc-mid">
+          <div class="level-card-header">🔧 Middle Management — Execution & Implementation</div>
+          <div class="level-card-body">
+            <ul>
+              <li>Execution and implementation of top-level decisions</li>
+              <li>Creating networks and teamwork</li>
+              <li>Resolving conflicts between departments/teams</li>
+              <li><strong>Project Managers:</strong> a subset of middle managers who work on specific projects with participation from people at similar levels</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="level-card lc-front">
+          <div class="level-card-header">👷 Front-Line Managers — Supervisors/Office Managers</div>
+          <div class="level-card-body">
+            <ul>
+              <li>Responsible for the performance of non-managers</li>
+              <li>Application of rules and procedures</li>
+              <li>Motivating front-line workers</li>
+              <li>Providing technical assistance to front-line workers</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="insight-box insight-green">
+          <div class="icon">📈</div>
+          <div class="ib-content">
+            <div class="ib-title">The Trend Toward Flat Structures</div>
+            <p>Automation has reduced day-to-day management work. Almost everything has become a project. Project managers require good human skills to coordinate across different functions. As a result, organizations are expanding <strong>horizontally</strong> (flatter structure) rather than <strong>vertically</strong> (hierarchy).</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-block" id="horizontal-diff">
+        <div class="section-heading"><span class="dot"></span>Horizontal Differences (Function)</div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">🎛 Functional Manager</div>
+            <p>Responsible for a <strong>single functional unit</strong> such as marketing, finance, purchasing, operations, R&D, or HR. Deep expertise in one domain.</p>
+          </div>
+          <div class="card">
+            <div class="card-title">🌐 General Manager</div>
+            <p>Responsible for <strong>all functions</strong> (HR, marketing, finance, etc.) of a self-contained division. Broad oversight across multiple domains.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== CH 3: FORCES ON ORGANIZATION ===== -->
+    <div class="chapter-block" id="ch3">
+      <div class="chapter-label">Chapter 03</div>
+      <div class="chapter-heading">Management and Different Organizational Forces</div>
+
+      <div class="section-block" id="forces-main">
+        <div class="section-heading"><span class="dot"></span>Forces Shaping Organizations</div>
+
+        <div class="accordion">
+          <div class="accordion-head" onclick="toggleAccordion(this)">🌍 Globalization <span class="arrow">›</span></div>
+          <div class="accordion-body">
+            <p>Many international companies have gained a larger share from markets <strong>outside their home country</strong>. Globalization has brought relentless innovation, concern for quality, rapid response, enhanced productivity, and new levels of customer service.</p>
+          </div>
+        </div>
+
+        <div class="accordion">
+          <div class="accordion-head" onclick="toggleAccordion(this)">🤝 New Management Approaches <span class="arrow">›</span></div>
+          <div class="accordion-body">
+            <p>Emphasis on <strong>empowerment of workers</strong> and involvement of employees. <strong>Theory Z</strong> is a hybrid approach blending:</p>
+            <br>
+            <div class="grid-2">
+              <div class="card">
+                <div class="card-title">🇺🇸 American Style</div>
+                <p>Individual responsibility, formal control, individual decision-making</p>
+              </div>
+              <div class="card">
+                <div class="card-title">🇯🇵 Japanese Style</div>
+                <p>Informal control, collective responsibility, consensual decision-making</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion">
+          <div class="accordion-head" onclick="toggleAccordion(this)">🌈 Diversity <span class="arrow">›</span></div>
+          <div class="accordion-body">
+            <ul class="styled-list">
+              <li>Understanding cross-cultural differences</li>
+              <li>Increase in women workforce</li>
+              <li>Increase in Gen Z workforce</li>
+              <li>Understanding culture of international competitors, customers, and partners</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="accordion">
+          <div class="accordion-head" onclick="toggleAccordion(this)">💻 Technology <span class="arrow">›</span></div>
+          <div class="accordion-body">
+            <p>IT helps in constituting <strong>virtual teams</strong>, enabling <strong>telecommuting</strong>, and managing the flow of information and power across the organization.</p>
+          </div>
+        </div>
+
+        <div class="accordion">
+          <div class="accordion-head" onclick="toggleAccordion(this)">🌀 Change <span class="arrow">›</span></div>
+          <div class="accordion-body">
+            <p>Change and chaos are the <strong>new normal</strong> and the natural order of business environments. Organizations must embrace high randomness and uncertainty as a constant.</p>
+          </div>
+        </div>
+
+        <div class="accordion">
+          <div class="accordion-head" onclick="toggleAccordion(this)">👥 Social Forces <span class="arrow">›</span></div>
+          <div class="accordion-body">
+            <p>Culture guides and influences relationships. Key questions: <em>What do people need? What do people value? What are the standards of behavior?</em></p>
+            <br><p>Job hopping is common. Young workforce demands opportunities for <strong>self-discovery and self-fulfillment</strong>.</p>
+          </div>
+        </div>
+
+        <div class="accordion">
+          <div class="accordion-head" onclick="toggleAccordion(this)">🏛 Political Forces <span class="arrow">›</span></div>
+          <div class="accordion-body">
+            <p>Capitalism, interdependence, diffusion of power. People demand power and participation in organizational decisions.</p>
+          </div>
+        </div>
+
+        <div class="accordion">
+          <div class="accordion-head" onclick="toggleAccordion(this)">💰 Economic Forces <span class="arrow">›</span></div>
+          <div class="accordion-body">
+            <p>Availability of resources — human, material, and natural. Human resources represent a major challenge. <strong>Economic scarcity leads to technological innovation</strong>.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== CH 4: SKILLS & ROLES ===== -->
+    <div class="chapter-block" id="ch4">
+      <div class="chapter-label">Chapter 04</div>
+      <div class="chapter-heading">Management Skills and Roles of Managers</div>
+
+      <div class="section-block" id="indiv-vs-mgr">
+        <div class="section-heading"><span class="dot"></span>How a Manager Differs from an Individual</div>
+        <table class="compare-table">
+          <thead><tr><th>Individual Identity</th><th>Manager Identity</th></tr></thead>
+          <tbody>
+            <tr><td>Specialist — performs specific tasks</td><td>Generalist — coordinates diverse tasks</td></tr>
+            <tr><td>Gets things done through own efforts</td><td>Gets things done through others</td></tr>
+            <tr><td>An individual actor</td><td>A network builder</td></tr>
+            <tr><td>Works relatively independently</td><td>Works in a highly interdependent manner</td></tr>
+          </tbody>
+        </table>
+
+        <div class="insight-box insight-red">
+          <div class="icon">⚠️</div>
+          <div class="ib-content">
+            <div class="ib-title">Challenges of Transitioning to Manager</div>
+            <p><strong>Increased Workload:</strong> ceaseless travel, endless paperwork, crowded meeting schedule. <strong>Supervising former peers:</strong> challenging — between being "one of the gang" and asserting authority. <strong>Responsibility of Others:</strong> dealing with people problems, mentoring, listening and counseling. <strong>Caught in the middle:</strong> must implement top-level decisions even if personally disagreed with.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-block" id="mgmt-skills">
+        <div class="section-heading"><span class="dot"></span>Management Skills</div>
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-title">🧠 Cognitive / Conceptual Skills</div>
+            <p>Ability to see the organization as a whole and understand relationships between parts. Includes thinking, information processing and planning abilities — understanding how your department fits into the organization, and how the organization fits into the industry, community, and broader business and social environment.</p>
+          </div>
+          <div class="card">
+            <div class="card-title">🤲 Human Skills</div>
+            <p>Ability to work with and through people. Includes the ability to motivate, lead, coordinate, cooperate, and resolve conflicts. Critical at all levels of management.</p>
+          </div>
+          <div class="card">
+            <div class="card-title">⚙️ Technical Skills</div>
+            <p>Understanding and proficiency in a specific task — such as engineering, finance, or manufacturing. More critical at lower management levels.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-block" id="mgr-roles">
+        <div class="section-heading"><span class="dot"></span>Roles of a Manager (Mintzberg)</div>
+
+        <div class="roles-section">
+          <div class="roles-section-title">📣 Informational Roles</div>
+          <div class="role-row"><div class="role-name">Monitor</div><div class="role-desc">Seek and receive information; scan records; maintain personal contacts</div></div>
+          <div class="role-row"><div class="role-name">Disseminator</div><div class="role-desc">Forward information to other organization members</div></div>
+          <div class="role-row"><div class="role-name">Spokesperson</div><div class="role-desc">Transmit information to outsiders; represent the organization</div></div>
+        </div>
+
+        <div class="roles-section">
+          <div class="roles-section-title">🤝 Interpersonal Roles</div>
+          <div class="role-row"><div class="role-name">Figurehead</div><div class="role-desc">Perform ceremonial and symbolic duties; sign legal documents</div></div>
+          <div class="role-row"><div class="role-name">Leader</div><div class="role-desc">Direct and motivate subordinates; train, counsel, and communicate with them</div></div>
+          <div class="role-row"><div class="role-name">Liaison</div><div class="role-desc">Maintain information links inside and outside the organization; attend meetings</div></div>
+        </div>
+
+        <div class="roles-section">
+          <div class="roles-section-title">⚖️ Decisional Roles</div>
+          <div class="role-row"><div class="role-name">Entrepreneur</div><div class="role-desc">Identify new ideas; delegate responsibility to others; make improvements</div></div>
+          <div class="role-row"><div class="role-name">Disturbance Handler</div><div class="role-desc">Take corrective action during crises; resolve conflicts; adapt to environmental cues</div></div>
+          <div class="role-row"><div class="role-name">Resource Allocator</div><div class="role-desc">Set priorities; budget and schedule resources</div></div>
+          <div class="role-row"><div class="role-name">Negotiator</div><div class="role-desc">Negotiate with top management, customers, suppliers; represent department or organization</div></div>
+        </div>
+      </div>
+
+      <div class="section-block" id="unsuccessful">
+        <div class="section-heading"><span class="dot"></span>Indicators of an Unsuccessful Manager</div>
+        <div class="grid-2">
+          <ul class="styled-list">
+            <li>Fail to listen to customers</li>
+            <li>Misinterpret market signals</li>
+            <li>Can't build a cohesive team</li>
+            <li>Failure to adapt</li>
+            <li>Poor interpersonal skills</li>
+          </ul>
+          <ul class="styled-list">
+            <li>Lack of mutual trust and respect</li>
+            <li>Suppressing dissenting views</li>
+            <li>Treating employees as instruments</li>
+            <li>Creating fear in the organization</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== CH 5: RECENT TRENDS ===== -->
+    <div class="chapter-block" id="ch5">
+      <div class="chapter-label">Chapter 05</div>
+      <div class="chapter-heading">Recent Trends in Management</div>
+
+      <div class="section-block" id="systems-approach">
+        <div class="section-heading"><span class="dot"></span>Systems Approach</div>
+        <div class="def-block">
+          <div class="def-term">System</div>
+          <p>A <strong>set of interrelated parts</strong> that function as a whole to achieve a common purpose.</p>
+        </div>
+        <ul class="styled-list">
+          <li>An organization is an <strong>open system</strong> — it interacts with its environment</li>
+          <li>There is an element of <strong>synergy</strong> — the whole is greater than the sum of its parts</li>
+          <li><strong>Systemic Thinking:</strong> looking at distinct elements and the interactions among them</li>
+          <li>A change in one subsystem affects all other subsystems</li>
+        </ul>
+      </div>
+
+      <div class="section-block" id="contingency">
+        <div class="section-heading"><span class="dot"></span>Contingency Approach</div>
+        <div class="grid-2">
+          <div class="insight-box insight-red" style="margin:0">
+            <div class="icon">✗</div>
+            <div class="ib-content">
+              <div class="ib-title">Classical (Universal) View</div>
+              <p>Assumed what works in one organization will also work in another. Leader's style and bureaucratic structure were considered universally applicable.</p>
+            </div>
+          </div>
+          <div class="insight-box insight-green" style="margin:0">
+            <div class="icon">✓</div>
+            <div class="ib-content">
+              <div class="ib-title">Contingency (Case) View</div>
+              <p>Each situation is unique. What works in one setting might not work in another. <strong>There is no one best way of doing things.</strong> E.g., MBO may work in business but not in education.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-block" id="tqm">
+        <div class="section-heading"><span class="dot"></span>Total Quality Management (TQM)</div>
+        <div class="insight-box insight-purple">
+          <div class="icon">🏅</div>
+          <div class="ib-content">
+            <div class="ib-title">W. Edwards Deming — Father of the Quality Movement</div>
+            <p>Shifted focus from an <strong>inspection-oriented approach</strong> to a <strong>quality-oriented approach</strong>. TQM is not a quick-fix approach — it requires continuous, long-term commitment.</p>
+          </div>
+        </div>
+        <div class="tqm-grid">
+          <div class="tqm-card">
+            <div class="tqm-icon">👥</div>
+            <div class="tqm-title">Employee Involvement</div>
+            <p>All employees at every level must be involved in quality improvement efforts.</p>
+          </div>
+          <div class="tqm-card">
+            <div class="tqm-icon">🎯</div>
+            <div class="tqm-title">Focus on Customer</div>
+            <p>Understanding and meeting customer needs and expectations is central.</p>
+          </div>
+          <div class="tqm-card">
+            <div class="tqm-icon">📊</div>
+            <div class="tqm-title">Benchmarking</div>
+            <p>Learning how others do better; making constant improvements by competing with the toughest.</p>
+          </div>
+          <div class="tqm-card">
+            <div class="tqm-icon">🔄</div>
+            <div class="tqm-title">Continuous Improvement</div>
+            <p>Ongoing incremental improvement of processes, products and services.</p>
+          </div>
+          <div class="tqm-card">
+            <div class="tqm-icon">⭕</div>
+            <div class="tqm-title">Quality Circles</div>
+            <p>Groups of 6–12 people who meet regularly to discuss problems, collect data, carry out surveys, and push management for improvements.</p>
+          </div>
+          <div class="tqm-card">
+            <div class="tqm-icon">⏱</div>
+            <div class="tqm-title">Reduced Cycle Time</div>
+            <p>Dropping barriers between departments and removing worthless steps to complete a process faster.</p>
+          </div>
+          <div class="tqm-card">
+            <div class="tqm-icon">6σ</div>
+            <div class="tqm-title">Six Sigma</div>
+            <p>A quality standard of fewer than <strong>3.4 defects per million</strong> opportunities.</p>
+          </div>
+          <div class="tqm-card">
+            <div class="tqm-icon">📋</div>
+            <div class="tqm-title">ISO 9000</div>
+            <p>Adherence to internationally recognized quality management standards.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== CH 6: MANAGEMENT PERSPECTIVES ===== -->
+    <div class="chapter-block" id="ch6">
+      <div class="chapter-label">Chapter 06</div>
+      <div class="chapter-heading">Different Management Perspectives</div>
+
+      <div class="grid-3" style="margin-bottom:32px">
+        <div class="card" style="border-top:3px solid var(--navy)">
+          <div class="card-title">🏭 Classical Perspective</div>
+          <p>Scientific Management, Bureaucratic Organizations, Administrative Principles. Rational, systematic approach to efficiency.</p>
+        </div>
+        <div class="card" style="border-top:3px solid var(--amber)">
+          <div class="card-title">🤲 Humanistic Perspective</div>
+          <p>Human Relations Movement, Human Resource Perspective, Behavioral Science. Focus on human behavior and needs.</p>
+        </div>
+        <div class="card" style="border-top:3px solid var(--accent-green)">
+          <div class="card-title">📐 Management Science</div>
+          <p>Operations Research, Quantitative Techniques, IT/MIS. Mathematical and statistical approaches to problems.</p>
+        </div>
+      </div>
+
+      <div class="section-block" id="classical">
+        <div class="section-heading"><span class="dot"></span>Classical Perspective</div>
+        <div class="card">
+          <p>The factory system started in the <strong>1800s</strong>, bringing new challenges: tooling plants, organizing managerial structure, training employees, scheduling operations, and dealing with labour strikes. A <strong>rational, scientific approach</strong> was required to make organizations efficient.</p>
+        </div>
+      </div>
+
+      <div class="section-block" id="scientific-mgmt">
+        <div class="section-heading"><span class="dot"></span>Scientific Management</div>
+        <div class="insight-box insight-navy" style="background:#eef3ff; border:1px solid #b0c2f0; margin-bottom:14px">
+          <div class="icon">👨‍🔬</div>
+          <div class="ib-content">
+            <div class="ib-title" style="color:var(--navy)">Frederick Winslow Taylor (1856–1915) — Father of Scientific Management</div>
+            <p>Proposed that workers could be retooled like machines for better productivity. Shifted from <em>"rule of thumb"</em> to carefully developed precise procedures. Changed from <strong>"Man will be first"</strong> to <strong>"System will be first."</strong> At Bethlehem Steel: discovered each worker could load <strong>47.5 tons/day</strong> (vs. typical 12.5 tons) with correct movement, tools, and sequencing. Incentive raised from $1.15 to $1.85.</p>
+            <br><p>Others: <strong>Henry Gantt, Frank Gilbreth</strong> (time and motion study), <strong>Lillian Gilbreth</strong> (human aspect of work).</p>
+          </div>
+        </div>
+        <table class="compare-table">
+          <thead><tr><th>General Approach</th><th>Contributions</th><th>Criticism</th></tr></thead>
+          <tbody>
+            <tr><td>Developed standard method for performing each job</td><td>Demonstrated the importance of compensation for performance</td><td>Did not appreciate the social context of work and higher needs of workers</td></tr>
+            <tr><td>Selected workers with appropriate abilities for each job</td><td>Initiated the careful study of tasks and jobs</td><td>Did not acknowledge variance among individuals</td></tr>
+            <tr><td>Trained workers in standard methods</td><td>Demonstrated the importance of personnel selection and training</td><td>Tended to regard workers as uninformed and ignored their ideas and suggestions</td></tr>
+            <tr><td>Supported workers by planning their work and eliminating interruptions</td><td></td><td></td></tr>
+            <tr><td>Provided wage incentives for increased output</td><td></td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section-block" id="bureaucracy">
+        <div class="section-heading"><span class="dot"></span>Bureaucratic Organization</div>
+        <div class="insight-box insight-purple">
+          <div class="icon">🏛</div>
+          <div class="ib-content">
+            <div class="ib-title">Max Weber (1864–1920)</div>
+            <p>Management on an <strong>impersonal and rational basis</strong>, through clearly defined authority and responsibility, formal record-keeping, and separation of management and ownership. Loyalty to the <em>organization or its mission</em>, not an individual. Resources cannot be used according to individual desires. Selection based on competence, not connections. Rules and written records ensure continuity based on formal structure and positions, not individuals.</p>
+          </div>
+        </div>
+        <div class="section-heading" style="font-size:14px; margin-bottom:12px; color:var(--text-muted)">Characteristics of Bureaucracy</div>
+        <ul class="styled-list">
+          <li>Division of labour and well-defined authority and responsibility</li>
+          <li>Positions organized in a hierarchy of authority</li>
+          <li>Selection and promotion based on technical qualifications</li>
+          <li>Rules and decisions recorded in writing for continuity</li>
+          <li>Management through rules and procedures that are reliable</li>
+          <li>Management is separate from ownership</li>
+        </ul>
+      </div>
+
+      <div class="section-block" id="admin-principles">
+        <div class="section-heading"><span class="dot"></span>Administrative Principles</div>
+        <div class="grid-3" style="margin-bottom:16px">
+          <div class="card">
+            <div class="card-title">Henri Fayol (1841–1925)</div>
+            <p>Identified <strong>five basic functions</strong>: planning, organizing, commanding, controlling, and coordinating. Grouped all activities into six categories: technical, commercial, financial, security, accounting, and managerial.</p>
+          </div>
+          <div class="card">
+            <div class="card-title">Mary Parker Follett</div>
+            <p>"Mother of Scientific Management." Emphasized <strong>empowerment of workers</strong>, the human side of work, ethics, common goals, and resolution of conflicts.</p>
+          </div>
+          <div class="card">
+            <div class="card-title">Chester I. Barnard</div>
+            <p>Emphasized <strong>acceptance theory of authority</strong> (people have free will to accept authority) and the importance of <strong>informal organization</strong>.</p>
+          </div>
+        </div>
+
+        <div class="section-heading" style="font-size:14px; margin-bottom:12px; color:var(--text-muted)">Fayol's 14 Principles of Management</div>
+        <div class="principles-grid">
+          <div class="principle-item"><div class="p-name">Division of Work</div><p>Specialization increases efficiency</p></div>
+          <div class="principle-item"><div class="p-name">Authority and Responsibility</div><p>Authority must match responsibility</p></div>
+          <div class="principle-item"><div class="p-name">Discipline</div><p>Respect for rules and agreements</p></div>
+          <div class="principle-item"><div class="p-name">Unity of Command</div><p>One employee, one boss</p></div>
+          <div class="principle-item"><div class="p-name">Unity of Direction</div><p>One plan for one group of activities</p></div>
+          <div class="principle-item"><div class="p-name">Subordination of Individual Interests</div><p>Organizational interests over personal interests</p></div>
+          <div class="principle-item"><div class="p-name">Fair Remuneration</div><p>Fair pay for both employee and employer</p></div>
+          <div class="principle-item"><div class="p-name">Scalar Chain (Gang Plank)</div><p>Clear chain of command; allows bypassing when necessary</p></div>
+          <div class="principle-item"><div class="p-name">Order</div><p>Systematic arrangement of people and other resources</p></div>
+          <div class="principle-item"><div class="p-name">Equity</div><p>Kindness and fairness in managing employees</p></div>
+          <div class="principle-item"><div class="p-name">Stability of Tenure</div><p>Minimize employee turnover for efficiency</p></div>
+          <div class="principle-item"><div class="p-name">Initiative</div><p>Employee freedom to conceive and execute plans</p></div>
+          <div class="principle-item"><div class="p-name">Centralization vs. Decentralization</div><p>Balance of decision-making authority at top vs. lower levels</p></div>
+          <div class="principle-item"><div class="p-name">Esprit de Corps</div><p>Team spirit and unity among employees</p></div>
+        </div>
+      </div>
+
+      <!-- HUMANISTIC -->
+      <div class="section-block" id="humanistic">
+        <div class="section-heading"><span class="dot"></span>Humanistic Perspective</div>
+        <div class="card">
+          <p>Emerged in the late 19th century. <strong>Mary Parker Follett and Chester I. Barnard</strong> are early advocates. Emphasized human behavior, human needs, and attitudes at the workplace. Effective control comes from <strong>within the individual</strong>, not from strict external authority.</p>
+        </div>
+      </div>
+
+      <div class="section-block" id="hawthorne">
+        <div class="section-heading"><span class="dot"></span>The Hawthorne Studies (Human Relations Movement)</div>
+        <div class="insight-box insight-amber">
+          <div class="icon">💡</div>
+          <div class="ib-content">
+            <div class="ib-title">Background</div>
+            <p>Conducted at the Hawthorne Plant of Western Electric Company (Chicago Electric Company). The Committee on Industrial Lighting, chaired by Thomas Edison, sought to test if increased lighting improved productivity. Results were surprising.</p>
+          </div>
+        </div>
+
+        <div class="accordion">
+          <div class="accordion-head" onclick="toggleAccordion(this)">🔬 Illumination & Early Experiments <span class="arrow">›</span></div>
+          <div class="accordion-body">
+            <p>Four experimental and three control groups were constituted. Five different tests were conducted. <strong>Importance of factors other than illumination to increase productivity was noticed</strong> — suggesting that social and psychological factors mattered more than physical conditions.</p>
+          </div>
+        </div>
+
+        <div class="accordion">
+          <div class="accordion-head" onclick="toggleAccordion(this)">🔬 Relay Assembly Test Room Experiments <span class="arrow">›</span></div>
+          <div class="accordion-body">
+            <p>Ran for <strong>six years</strong> (May 10, 1927 to May 4, 1933). Many factors were changed: working hours, working conditions, refreshments, temperature, shortened work week, weekends, no-permission policies, etc.</p>
+            <br><p><strong>Key Finding:</strong> Employees performed better when treated in a positive manner — regardless of the specific physical change made.</p>
+          </div>
+        </div>
+
+        <div class="accordion">
+          <div class="accordion-head" onclick="toggleAccordion(this)">🔬 Interview Phase <span class="arrow">›</span></div>
+          <div class="accordion-body">
+            <ul class="styled-list">
+              <li>A complaint reflects a personal disturbance, not merely a fact</li>
+              <li>Objects, persons, and events carry social meaning</li>
+              <li>Workers' personal situations are the result of relationships, interests, and desires</li>
+              <li>Importance of social experiences in the workplace</li>
+              <li>Meaning of status in the organization</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="accordion">
+          <div class="accordion-head" onclick="toggleAccordion(this)">🔬 Bank Wiring Observation Room Experiment <span class="arrow">›</span></div>
+          <div class="accordion-body">
+            <p><strong>14 participants</strong> (wiremen, soldermen, and inspectors). Given an opportunity to earn more by producing more. However, productivity remained constant — workers adhered to group norms and enforced <em>"a fair day's work"</em> on their own.</p>
+            <br><p>Though there were flaws in research methodology, the studies gave impetus to the <strong>Human Relations Movement</strong>. This led to a <em>"dairy farm" view</em> of management — treat workers well and productivity will follow.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-block" id="hr-perspective">
+        <div class="section-heading"><span class="dot"></span>Human Resource Perspective</div>
+        <div class="card">
+          <p>Maintained interest in worker participation and considerate leadership, but also shifted focus to the <strong>daily tasks performed by workers</strong>. Jobs should be designed so workers don't feel dehumanized or demeaned, and so they can use their <strong>full potential</strong>.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-title">Abraham Maslow (1908–1970)</div>
+            <p>Hierarchy of needs theory — people are motivated by a progression of needs from basic physiological to self-actualization.</p>
+          </div>
+          <div class="card">
+            <div class="card-title">Douglas McGregor (1906–1964)</div>
+            <p>Emphasized <strong>employee self-control</strong> — employees will perform well if given the opportunity and freedom to do so.</p>
+          </div>
+          <div class="card">
+            <div class="card-title">Chris Argyris</div>
+            <p>People progress from <strong>Immaturity/dependence</strong> to <strong>Maturity/independence</strong>. In rigid structures, people remain dependent. <strong>Model I:</strong> defensive, controlling. <strong>Model II:</strong> more liberty, less control.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-block" id="behavioral-sci">
+        <div class="section-heading"><span class="dot"></span>Behavioral Science Perspective</div>
+        <div class="card">
+          <p>Uses methods from <strong>psychology, sociology, anthropology, and economics</strong>. <strong>Organizational Development (OD)</strong> is a key technique focused on the organization's ability to cope with change, improve internal relations, and increase problem-solving abilities.</p>
+          <br><p>Other important concepts include: <strong>self-managed teams, corporate culture,</strong> and <strong>"management by wandering around."</strong></p>
+        </div>
+      </div>
+
+      <div class="section-block" id="mgmt-science">
+        <div class="section-heading"><span class="dot"></span>Management Science Approach</div>
+        <div class="card">
+          <p>A perspective that emerged <strong>after World War II</strong>, applying mathematics, statistics, and other quantitative techniques to managerial problems. Operations Research grew from WWII military groups (called <em>operational research teams</em> in Britain and <em>operations research teams</em> in the US).</p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-title">Operations Research</div>
+            <p>Mathematical model building and quantitative techniques applied to managerial problems.</p>
+          </div>
+          <div class="card">
+            <div class="card-title">Operations Management</div>
+            <p>Specializes in physical production of goods/services. Methods: forecasting, inventory modeling, linear programming, queuing theory, scheduling, simulation, break-even analysis.</p>
+          </div>
+          <div class="card">
+            <div class="card-title">Information Technology (IT)</div>
+            <p>Most recent sub-field. Reflected in <strong>Management Information Systems (MIS)</strong> — provide relevant information to managers in a timely and cost-efficient manner.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== CH 7: LEARNING ORGANIZATION ===== -->
+    <div class="chapter-block" id="ch7">
+      <div class="chapter-label">Chapter 07</div>
+      <div class="chapter-heading">The Learning Organization</div>
+
+      <div class="section-block" id="learning-org">
+        <div class="section-heading"><span class="dot"></span>Changes in the Workplace</div>
+        <table class="compare-table">
+          <thead><tr><th>Dimension</th><th>Old Workplace / Vertical</th><th>New Workplace / Learning</th></tr></thead>
+          <tbody>
+            <tr><td>Technology</td><td>Mechanical</td><td>Digital / Electronic</td></tr>
+            <tr><td>Work</td><td>Structured, localized</td><td>Flexible, Virtual (free-flowing)</td></tr>
+            <tr><td>Workforce</td><td>Loyal employees, homogeneous</td><td>Empowered, diverse</td></tr>
+            <tr><td>Markets</td><td>Local, domestic</td><td>Global</td></tr>
+            <tr><td>Values</td><td>Stability, efficiency</td><td>Change, chaos</td></tr>
+            <tr><td>Focus</td><td>Profits</td><td>Customers and employees</td></tr>
+            <tr><td>Leadership</td><td>Autocratic</td><td>Empowering</td></tr>
+            <tr><td>Doing Work</td><td>By individuals</td><td>By teams</td></tr>
+            <tr><td>Relationships</td><td>Conflict, competition</td><td>Collaboration</td></tr>
+          </tbody>
+        </table>
+
+        <div class="def-block">
+          <div class="def-term">Learning Organization</div>
+          <p>Work is <strong>free-flowing, flexible</strong> and has a flatter structure. Lower-level employees take decisions based on widespread information guided by mission and vision. Employees are <strong>empowered to seize opportunities and solve problems</strong>. Knowledge is shared via technology. A valued worker is one who <strong>learns quickly, shares knowledge, and is comfortable with risk and uncertainty</strong>. Everyone is involved in problem solving, working in self-organizing teams.</p>
+        </div>
+      </div>
+
+      <div class="section-block" id="learning-practices">
+        <div class="section-heading"><span class="dot"></span>Management Practices in a Learning Organization</div>
+        <div class="grid-2">
+          <ul class="styled-list">
+            <li>Stay connected to employees and customers</li>
+            <li>Share power — do not hoard it</li>
+            <li>Managers act as coaches and facilitators</li>
+            <li>Develop team-building skills for cohesive teams</li>
+            <li>Collaborate; compete only with self</li>
+            <li>Engage everyone in identifying and solving problems</li>
+          </ul>
+          <ul class="styled-list">
+            <li>Leadership of <strong>"Control With"</strong>, not <strong>"Control Over"</strong></li>
+            <li>Empower employees with quality circles, job enrichment, good culture</li>
+            <li><strong>Infomacracy:</strong> providing open access to information</li>
+            <li>Greater employee participation in decision-making</li>
+            <li>Permeable boundaries for access to customer, supplier, and competitor info</li>
+            <li>Strong egalitarian culture — value each person, help them reach full potential</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== CH 8: ETHICS & SOCIAL RESPONSIBILITY ===== -->
+    <div class="chapter-block" id="ch8">
+      <div class="chapter-label">Chapter 08</div>
+      <div class="chapter-heading">Managing Ethics and Social Responsibility</div>
+
+      <div class="section-block" id="ethics-main">
+        <div class="section-heading"><span class="dot"></span>What is Ethics?</div>
+        <div class="def-block">
+          <div class="def-term">Ethics</div>
+          <p>A code of <strong>moral principles and values</strong> governing the behavior of a person or group with respect to what is right and what is wrong. Ethics falls between <em>codified law</em> (legal standard) and <em>free choice</em> (personal standard) — it is governed by social standards.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-title">⚖️ Codified Law</div>
+            <p>Behaviors governed by legal standards. Obedience to legal requirements.</p>
+          </div>
+          <div class="card" style="border:2px solid var(--amber)">
+            <div class="card-title" style="color:var(--amber)">🌐 Ethics (Social Standard)</div>
+            <p>No specified law, yet guided by shared principles and values. An <strong>ethical dilemma</strong> occurs when right and wrong are not clearly defined.</p>
+          </div>
+          <div class="card">
+            <div class="card-title">🙋 Free Choice</div>
+            <p>Behaviors governed by personal standards and individual conscience.</p>
+          </div>
+        </div>
+        <div class="insight-box insight-green">
+          <div class="icon">✅</div>
+          <div class="ib-content">
+            <div class="ib-title">Ethically Acceptable Decision</div>
+            <p>A decision that is both <strong>legally</strong> and <strong>morally acceptable</strong> to the larger community.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-block" id="ethical-criteria">
+        <div class="section-heading"><span class="dot"></span>Criteria for Ethical Decision-Making</div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">🔢 Utilitarian Approach</div>
+            <p>Moral behavior produces the <strong>greatest good for the greatest number of people</strong>. Focus on outcomes and overall welfare.</p>
+          </div>
+          <div class="card">
+            <div class="card-title">🙋 Individualism Approach</div>
+            <p>Moral behavior promotes the <strong>individual's best long-term interests</strong>, which ultimately leads to the greater good. Emphasis on personal freedom and long-term interests — not short-term gratification.</p>
+          </div>
+          <div class="card">
+            <div class="card-title">🛡 Moral-Rights Approach</div>
+            <p>Protecting <strong>fundamental rights</strong>: right of free consent, right to privacy, right of free speech, right to due process, right to life and safety, right of freedom of conscience.</p>
+          </div>
+          <div class="card">
+            <div class="card-title">⚖️ Justice Approach</div>
+            <p>Moral decisions based on <strong>equity, fairness, and impartiality</strong>. Includes distributive justice (no arbitrary treatment), procedural justice (clear, consistently enforced rules), and compensatory justice (individuals compensated for injury caused by a responsible party).</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-block" id="moral-dev">
+        <div class="section-heading"><span class="dot"></span>Three Stages of Personal Moral Development</div>
+        <div class="moral-grid">
+          <div class="moral-card mc-pre">
+            <div class="moral-card-head">Pre-Conventional</div>
+            <div class="moral-card-body">
+              <p><strong>Behavior:</strong> Follows rules for own sake, to avoid punishment (obedience)</p><br>
+              <p><strong>Leadership style:</strong> Coercive / Autocratic</p><br>
+              <p><strong>Employee behavior:</strong> Task accomplishment</p>
+            </div>
+          </div>
+          <div class="moral-card mc-conv">
+            <div class="moral-card-head">Conventional</div>
+            <div class="moral-card-body">
+              <p><strong>Behavior:</strong> Lives up to expectations of others; fulfils duties of a social system; upholds laws</p><br>
+              <p><strong>Leadership style:</strong> Guiding / Encouraging</p><br>
+              <p><strong>Employee behavior:</strong> Work group collaboration</p>
+            </div>
+          </div>
+          <div class="moral-card mc-post">
+            <div class="moral-card-head">Post-Conventional</div>
+            <div class="moral-card-body">
+              <p><strong>Behavior:</strong> Follows self-chosen principles; aware others hold different values; balances individual and common good; principles are supreme over rules</p><br>
+              <p><strong>Leadership style:</strong> Transforming / Servant</p><br>
+              <p><strong>Employee behavior:</strong> Empowered</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="insight-box insight-amber">
+          <div class="icon">🏢</div>
+          <div class="ib-content">
+            <div class="ib-title">Organizational Factors in Ethics</div>
+            <p>At the conventional stage, people fulfill obligations and expectations of others. Corporate culture lets people know what behaviors the company supports and what is not tolerated. Culture, rules, policies, reward systems, selection systems, and leadership all signal ethical expectations. <strong>Classic example:</strong> Johnson &amp; Johnson Tylenol cyanide poisoning case (1982) — the company withdrew all stocks from market, costing $100 million, demonstrating a culture that prioritized ethics.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-block" id="social-resp">
+        <div class="section-heading"><span class="dot"></span>Managing Social Responsibility</div>
+        <div class="def-block">
+          <div class="def-term">Social Responsibility</div>
+          <p>The obligation of an organization's management to make decisions and take actions to enhance the <strong>welfare and interests of society</strong> as well as the organization. Involves all <strong>stakeholders</strong> — any group within or outside the organization that has a stake in its performance.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">Key Stakeholders Include:</div>
+          <div style="margin-top:10px; display:flex; flex-wrap:wrap; gap:6px">
+            <span class="badge badge-navy">Customers</span>
+            <span class="badge badge-navy">Employees</span>
+            <span class="badge badge-navy">Trade Unions</span>
+            <span class="badge badge-navy">Owners / Stockholders</span>
+            <span class="badge badge-navy">Suppliers</span>
+            <span class="badge badge-navy">Environmentalists</span>
+            <span class="badge badge-navy">Creditors</span>
+            <span class="badge badge-navy">Government</span>
+            <span class="badge badge-navy">Community</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-block" id="csr-perf">
+        <div class="section-heading"><span class="dot"></span>Evaluating Corporate Social Performance</div>
+        <div class="csr-levels">
+          <div class="csr-row">
+            <div class="csr-num">4</div>
+            <div class="csr-content">
+              <div class="csr-title">Discretionary Responsibilities</div>
+              <p>Contribute to the community and quality of life — going beyond what is required.</p>
+            </div>
+          </div>
+          <div class="csr-row">
+            <div class="csr-num">3</div>
+            <div class="csr-content">
+              <div class="csr-title">Ethical Responsibility</div>
+              <p>Be ethical; do what is right; avoid harm — even when not legally required.</p>
+            </div>
+          </div>
+          <div class="csr-row">
+            <div class="csr-num">2</div>
+            <div class="csr-content">
+              <div class="csr-title">Legal Responsibility</div>
+              <p>Obey the law — comply with all applicable laws and regulations.</p>
+            </div>
+          </div>
+          <div class="csr-row">
+            <div class="csr-num">1</div>
+            <div class="csr-content">
+              <div class="csr-title">Economic Responsibility</div>
+              <p>Be profitable — generate returns for shareholders and sustain the business.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-heading" style="font-size:15px; margin-bottom:12px">Corporate Responses to Social Demands</div>
+        <div class="response-spectrum">
+          <div class="response-item ri-obs">
+            <div class="response-label">Obstructive</div>
+            <div class="response-body">Deny responsibility; claim that evidence of wrongdoing is wrong; obstruct investigations.</div>
+          </div>
+          <div class="response-item ri-def">
+            <div class="response-label">Defensive</div>
+            <div class="response-body">Admit some errors but say "such things happen." Do only what is legally required.</div>
+          </div>
+          <div class="response-item ri-acc">
+            <div class="response-label">Accommodative</div>
+            <div class="response-body">Accept social responsibility but only under external pressure from stakeholders or public.</div>
+          </div>
+          <div class="response-item ri-pro">
+            <div class="response-label">Proactive</div>
+            <div class="response-body">Take the lead in social issues; act voluntarily beyond what is required or expected.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-block" id="ethics-framework">
+        <div class="section-heading"><span class="dot"></span>Framework for Managing Company Ethics &amp; Social Responsibility</div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">👑 Leadership by Example</div>
+            <p>Commitment to ethical standards through speeches, bulletins, and actions — leaders model the behavior they expect.</p>
+          </div>
+          <div class="card">
+            <div class="card-title">📜 Code of Ethics</div>
+            <p>Honesty and trustworthiness in relationships; law-abiding in activities; truthful in actions; cooperative and constructive at work.</p>
+          </div>
+          <div class="card">
+            <div class="card-title">🏗 Ethical Structure</div>
+            <p>Constituting ethical committees and an <strong>Ethical Ombudsman</strong> — a person who points out ethical failures and deals with ethical complaints.</p>
+          </div>
+          <div class="card">
+            <div class="card-title">📣 Promoting Whistle-Blowing</div>
+            <p>Encouraging employees to report unethical behavior through protected channels.</p>
+          </div>
+        </div>
+        <div class="insight-box insight-green" style="margin-top:16px">
+          <div class="icon">📈</div>
+          <div class="ib-content">
+            <div class="ib-title">Ethics and Financial Performance</div>
+            <p>Research indicates that market value and financial performance of companies that invested in ethics and social responsibility <strong>increased</strong>. A small positive correlation was observed. Investing in ethics and social responsibility did <strong>not hurt</strong> companies' financial performance.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end content -->
+</main>
+
+<button id="menu-toggle" onclick="toggleSidebar()">☰</button>
+
+<script>
+  function scrollTo(id) {
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      document.querySelectorAll('.nav-section').forEach(s => s.classList.remove('active'));
+      event && event.target.classList.add('active');
+    }
+  }
+
+  function toggleAccordion(head) {
+    const body = head.nextElementSibling;
+    const arrow = head.querySelector('.arrow');
+    const isOpen = body.classList.contains('open');
+    body.classList.toggle('open', !isOpen);
+    arrow.style.transform = isOpen ? '' : 'rotate(90deg)';
+  }
+
+  function toggleSidebar() {
+    document.getElementById('sidebar').classList.toggle('open');
+  }
+
+  function handleSearch(query) {
+    if (!query.trim()) {
+      clearHighlights();
+      return;
+    }
+    clearHighlights();
+    const q = query.toLowerCase();
+    document.querySelectorAll('#content p, #content li, #content td, #content .card-title, .def-term, .csr-title, .p-name, .role-name, .tqm-title').forEach(el => {
+      if (el.childElementCount === 0 && el.textContent.toLowerCase().includes(q)) {
+        el.innerHTML = el.textContent.replace(new RegExp(`(${escapeReg(query)})`, 'gi'), '<span class="highlight">$1</span>');
+      }
+    });
+  }
+
+  function clearHighlights() {
+    document.querySelectorAll('.highlight').forEach(el => {
+      el.outerHTML = el.textContent;
+    });
+  }
+
+  function escapeReg(s) {
+    return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  }
+
+  // Highlight active section on scroll
+  const sections = document.querySelectorAll('.section-block[id]');
+  const navLinks = document.querySelectorAll('.nav-section');
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(link => link.classList.remove('active'));
+        const id = entry.target.id;
+        navLinks.forEach(link => {
+          if (link.getAttribute('onclick') && link.getAttribute('onclick').includes(id)) {
+            link.classList.add('active');
+          }
+        });
+      }
+    });
+  }, { threshold: 0.3 });
+
+  sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
